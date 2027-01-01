@@ -1,0 +1,13 @@
+EXPLORATION ONLY. Fading grinds right after forced liquidations, 17 Nov - 31 Dec 2026. Round trip costs about 0.24%.
+  coin's other side liquidated (L1)    +2%/-1%      n   295 won 29.2% net -0.351% t -3.9 w/o best 5 days -0.474%
+  coin's other side liquidated (L1)    +1%/-0.5%    n   295 won 35.9% net -0.187% t -2.5 w/o best 5 days -0.306%
+  coin's other side liquidated (L1)    +3.33%/-1%   n   295 won 18.3% net -0.468% t -3.4 w/o best 5 days -0.667%
+  coin's other side liquidated (L1)    +5%/-0.75%   n   295 won 11.2% net -0.405% t -3.0 w/o best 5 days -0.642%
+  market cascade (L3)                  +2%/-1%      n   405 won 31.1% net -0.294% t -1.2 w/o best 5 days -0.614%
+  market cascade (L3)                  +1%/-0.5%    n   405 won 49.1% net +0.017% t +0.1 w/o best 5 days -0.528%
+  market cascade (L3)                  +3.33%/-1%   n   405 won 20.5% net -0.361% t -0.9 w/o best 5 days -0.869%
+  market cascade (L3)                  +5%/-0.75%   n   405 won 16.8% net -0.114% t -0.2 w/o best 5 days -0.690%
+  every early grind, faded             +2%/-1%      n  6163 won 31.3% net -0.288% t -6.8 w/o best 5 days -0.337%
+  every early grind, faded             +1%/-0.5%    n  6163 won 29.9% net -0.279% t -14.1 w/o best 5 days -0.302%
+  every early grind, faded             +3.33%/-1%   n  6163 won 21.6% net -0.311% t -5.5 w/o best 5 days -0.386%
+  every early grind, faded             +5%/-0.75%   n  6163 won 12.7% net -0.302% t -5.1 w/o best 5 days -0.401%

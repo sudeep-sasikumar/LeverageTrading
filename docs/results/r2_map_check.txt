@@ -1,0 +1,11 @@
+Estimated liquidation map against 1,909,215 recorded liquidations: 30 coins, 7,792 separate 4-hour windows
+
+liquidation map (open interest)
+  any difference         windows  7665; 1% move reached first on the heavier side 53.5% of 5988 (50% = no pull, t +2.9); real liquidations per 1% travelled, heavier/lighter side: median ratio 1.54 (t +7.3)
+  one side 2x heavier    windows  6860; 1% move reached first on the heavier side 53.7% of 5412 (50% = no pull, t +2.9); real liquidations per 1% travelled, heavier/lighter side: median ratio 1.66 (t +8.0)
+  one side 5x heavier    windows  5460; 1% move reached first on the heavier side 54.5% of 4422 (50% = no pull, t +3.1); real liquidations per 1% travelled, heavier/lighter side: median ratio 1.96 (t +9.8)
+
+placebo (volume instead)
+  any difference         windows  7792; 1% move reached first on the heavier side 53.4% of 6079 (50% = no pull, t +3.0); real liquidations per 1% travelled, heavier/lighter side: median ratio 1.56 (t +7.8)
+  one side 2x heavier    windows  7020; 1% move reached first on the heavier side 53.6% of 5518 (50% = no pull, t +2.7); real liquidations per 1% travelled, heavier/lighter side: median ratio 1.66 (t +7.6)
+  one side 5x heavier    windows  5436; 1% move reached first on the heavier side 54.3% of 4341 (50% = no pull, t +2.8); real liquidations per 1% travelled, heavier/lighter side: median ratio 1.96 (t +8.3)

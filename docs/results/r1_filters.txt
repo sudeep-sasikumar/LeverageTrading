@@ -1,0 +1,52 @@
+R1 part H. All-day grinds 22 Oct 2025 - 16 Nov 2026, closed coins included: 4,231 moments, 4,231 with candles. 5x +2%/-1%, break-even 40.8% wins.
+coverage of the new data: h1 98%, h3 100%, h4 99%, h5 100%, h6 100%, h2 100%
+  base: every all-day grind          n  4231 (10.9/day) won 33.1% net -0.235% t day -7.91 / trade -6.48 months+ 14% w/o best 5 days -0.277%
+    closed coins only                n   164 ( 0.5/day) won 29.9% net -0.332% t day -2.83 / trade -2.92 months+ 15% w/o best 5 days -0.470%
+
+RULES (taken, then the moments each rule skipped where its data exists)
+  H1 fuel >= 0.5 of the wall         n  1931 ( 5.0/day) won 34.1% net -0.204% t day -5.14 / trade -5.37 months+ 14% w/o best 5 days -0.239%
+      skipped                        n  2229 ( 5.7/day) won 32.3% net -0.259% t day -6.59 / trade -4.90 months+ 21% w/o best 5 days -0.317%
+      first half                     n   938 ( 5.3/day) won 34.5% net -0.190% t day -2.31 / trade -3.35 months+ 14% w/o best 5 days -0.248%
+      second half                    n   993 ( 4.7/day) won 33.6% net -0.217% t day -4.91 / trade -4.26 months+ 12% w/o best 5 days -0.272%
+      long                           n   896 ( 2.3/day) won 34.3% net -0.198% t day -3.78 / trade -3.70 months+ 21% w/o best 5 days -0.249%
+      short                          n  1035 ( 2.7/day) won 33.9% net -0.209% t day -2.94 / trade -3.80 months+ 21% w/o best 5 days -0.272%
+  H2 new money in the next hour      n   783 ( 2.0/day) won 31.0% net -0.297% t day -5.24 / trade -6.07 months+ 14% w/o best 5 days -0.339%
+      same moments, at the hour close n   783 ( 2.0/day) won 47.1% net +0.193% t day +2.18 / trade +3.42 months+ 71% w/o best 5 days +0.149%
+      skipped                        n  3448 ( 8.9/day) won 29.9% net -0.332% t day -10.66 / trade -8.42 months+ 7% w/o best 5 days -0.382%
+      first half                     n   391 ( 2.2/day) won 32.7% net -0.245% t day -1.90 / trade -3.50 months+ 29% w/o best 5 days -0.315%
+      second half                    n   392 ( 1.9/day) won 29.3% net -0.348% t day -5.40 / trade -5.05 months+ 0% w/o best 5 days -0.426%
+      long                           n   524 ( 1.4/day) won 29.0% net -0.358% t day -5.31 / trade -6.02 months+ 7% w/o best 5 days -0.413%
+      short                          n   259 ( 0.7/day) won 35.1% net -0.172% t day -0.41 / trade -1.88 months+ 43% w/o best 5 days -0.247%
+  H3 open interest up over 6h        n  2738 ( 7.0/day) won 33.7% net -0.216% t day -6.77 / trade -5.40 months+ 7% w/o best 5 days -0.261%
+      skipped                        n  1493 ( 3.8/day) won 31.9% net -0.269% t day -4.91 / trade -5.52 months+ 14% w/o best 5 days -0.321%
+      first half                     n  1316 ( 7.4/day) won 33.4% net -0.226% t day -3.43 / trade -3.71 months+ 14% w/o best 5 days -0.270%
+      second half                    n  1422 ( 6.7/day) won 34.0% net -0.207% t day -6.08 / trade -3.99 months+ 0% w/o best 5 days -0.291%
+      long                           n  1382 ( 3.6/day) won 33.9% net -0.208% t day -5.13 / trade -4.89 months+ 0% w/o best 5 days -0.248%
+      short                          n  1356 ( 3.5/day) won 33.4% net -0.224% t day -4.09 / trade -3.29 months+ 21% w/o best 5 days -0.315%
+  H4 book refills behind             n   435 ( 1.1/day) won 34.0% net -0.206% t day -2.08 / trade -2.87 months+ 29% w/o best 5 days -0.268%
+      skipped                        n  3766 ( 9.7/day) won 32.9% net -0.240% t day -8.00 / trade -6.40 months+ 7% w/o best 5 days -0.284%
+      first half                     n   223 ( 1.3/day) won 35.0% net -0.177% t day -1.16 / trade -1.72 months+ 29% w/o best 5 days -0.303%
+      second half                    n   212 ( 1.0/day) won 33.0% net -0.236% t day -1.72 / trade -2.34 months+ 25% w/o best 5 days -0.343%
+      long                           n   146 ( 0.4/day) won 35.6% net -0.157% t day -0.59 / trade -1.30 months+ 38% w/o best 5 days -0.271%
+      short                          n   289 ( 0.8/day) won 33.2% net -0.230% t day -2.44 / trade -2.51 months+ 29% w/o best 5 days -0.320%
+  H5 market not deleveraging         n  3451 ( 8.9/day) won 33.6% net -0.218% t day -6.06 / trade -5.16 months+ 14% w/o best 5 days -0.268%
+      skipped                        n   780 ( 2.0/day) won 30.6% net -0.309% t day -5.07 / trade -4.62 months+ 7% w/o best 5 days -0.401%
+      first half                     n  1796 (10.1/day) won 32.7% net -0.246% t day -2.59 / trade -4.09 months+ 14% w/o best 5 days -0.294%
+      second half                    n  1655 ( 7.9/day) won 34.6% net -0.187% t day -5.83 / trade -3.34 months+ 12% w/o best 5 days -0.277%
+      long                           n  1570 ( 4.1/day) won 33.7% net -0.216% t day -4.69 / trade -5.32 months+ 0% w/o best 5 days -0.261%
+      short                          n  1881 ( 4.8/day) won 33.5% net -0.220% t day -3.99 / trade -3.11 months+ 29% w/o best 5 days -0.311%
+  H6 top traders vs crowd            n  1057 ( 2.7/day) won 32.8% net -0.242% t day -3.53 / trade -4.68 months+ 7% w/o best 5 days -0.280%
+      skipped                        n  3174 ( 8.2/day) won 33.1% net -0.232% t day -7.34 / trade -6.00 months+ 14% w/o best 5 days -0.281%
+      first half                     n   534 ( 3.0/day) won 33.1% net -0.232% t day -1.74 / trade -2.87 months+ 14% w/o best 5 days -0.294%
+      second half                    n   523 ( 2.5/day) won 32.5% net -0.252% t day -3.27 / trade -3.88 months+ 0% w/o best 5 days -0.320%
+      long                           n   554 ( 1.5/day) won 33.9% net -0.208% t day -3.00 / trade -3.51 months+ 29% w/o best 5 days -0.269%
+      short                          n   503 ( 1.3/day) won 31.6% net -0.279% t day -2.03 / trade -3.29 months+ 14% w/o best 5 days -0.349%
+  placebo P1 (volume map, top 1931)  n  1931 ( 5.0/day) won 33.6% net -0.218% t day -6.15 / trade -5.87 months+ 7% w/o best 5 days -0.254%
+
+PASS BAR (both t's >= 3 after Holm over 6, >= +0.10R, >= 60% months, positive without the best 5 days)
+  H1 fuel >= 0.5 of the wall: not passed: mean -0.204 < +0.1; corrected t -inf < 3.0; months positive 14% < 60%; loses without its best 5 days
+  H2 new money in the next hour: not passed: mean -0.297 < +0.1; corrected t -inf < 3.0; months positive 14% < 60%; loses without its best 5 days
+  H3 open interest up over 6h: not passed: mean -0.216 < +0.1; corrected t -inf < 3.0; months positive 7% < 60%; loses without its best 5 days
+  H4 book refills behind: not passed: mean -0.206 < +0.1; corrected t -inf < 3.0; months positive 29% < 60%; loses without its best 5 days
+  H5 market not deleveraging: not passed: mean -0.218 < +0.1; corrected t -inf < 3.0; months positive 14% < 60%; loses without its best 5 days
+  H6 top traders vs crowd: not passed: mean -0.242 < +0.1; corrected t -inf < 3.0; months positive 7% < 60%; loses without its best 5 days
