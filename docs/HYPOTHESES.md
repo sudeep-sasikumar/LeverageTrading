@@ -252,3 +252,32 @@ years this project never used. Nothing of it is sent unless it passes **and** th
 - Also reported, not as variants: the other four starting days, by year, long/short, and the always-long basket.
 
 Scripts: `research/r1_*.py` -> `docs/results/r1_*.txt`.
+
+## R2. Recorded liquidations and live order books (registered 1 Jan 2027, before joining them to any outcome)
+
+Data: the server's own recording, 17 Nov 2026 12:17 - 1 Jan 2027 (1.99M liquidation prints, 2.07M book snapshots).
+Seen before registering: row counts, sizes, coverage, the live signals' weekly results, and that Bitcoin crashed on
+3-4 Dec. **Data fix:** the feed also carries coin-margined contracts (BTCUSD_PERP and similar) whose quantity is in contracts;
+their USD values are wrong. Only USDT-margined coins (symbol ends in USDT) are used.
+
+**Base:** every early grind of P2 (17 Nov - 31 Dec, 6,163 moments, about 140 a day) - the widest set, because 45 days are
+short. Plan: 5x +2% / -1%, market entry, 24h. Everything is measured up to the entry minute; s = side; "opposite" =
+positions against the grind (shorts for a long grind), "own" = positions with it.
+
+| Id | Take the grind only if | Idea |
+|---|---|---|
+| L1 | in the last 15 min the opposite side was liquidated for >= 5 x the coin's median 15-min liquidation of the past 7 days (min $10,000), and it is >= 70% of the coin's liquidations | forced buying/selling pushes our way |
+| L2 | the same size test on the **own** side, >= 70% own, while the 6h move is still our way | the weak hands with us were just flushed out |
+| L3 | whole-market USDT liquidations of the last hour are above their trailing 7-day 95th percentile and >= 70% are on the opposite side | a market-wide cascade runs our way |
+| L4 | in the last book snapshot (<= 10 min old) depth within 1% behind is >= 1.5 x the depth within 1% ahead | real orders protect the stop side |
+
+Family for Holm: 4. Same pass bar, both t's, and positive without the best 5 days. **Power, stated in advance:** 45 days can
+only reveal an edge of about +0.3R or more; a smaller true edge will look like "nothing". A pass here is development only
+(this window was P2's) and must be confirmed on signals from 2027.
+
+**Map check (descriptive):** do real liquidations happen where the estimated map of R1 says they will? For the 30 coins with
+the most USDT liquidations: whenever price moves 1% or more from an hour close within the next 4h, compare the recorded
+liquidation USD per 1% of price travelled in the direction with the larger estimated mass within 2% against the other
+direction, and how often price goes to the heavier side first. If neither differs, the heat map has no value here.
+
+B4 (sweeps with maker entries) stays locked until 60 days of data exist (about 16 Jan 2027), as registered.
