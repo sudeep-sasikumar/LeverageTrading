@@ -54,6 +54,9 @@ def parse_liquidation(msg: dict) -> tuple | None:
     try:
         price = float(o.get("ap") or o.get("p"))
         qty = float(o.get("z") or o.get("q"))
+        if not str(o["s"]).endswith("USDT"):
+            return None                     # coin-margined / USDC / dated contracts share the feed; for coin-margined
+                                            # ones q counts CONTRACTS, so price x q was off by up to 1,000x
         side = "long_liq" if o["S"] == "SELL" else "short_liq"
         return (o["s"], int(o.get("T") or msg.get("E")), side, price, qty, price * qty)
     except (KeyError, TypeError, ValueError):

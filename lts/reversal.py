@@ -58,7 +58,7 @@ def _liq(db: DB, sym: str | None, a: int, b: int, side: int) -> dict:
     """Liquidations (USD) between a and b. 'with' = shorts squeezed for a long (the move's fuel);
     'against' = longs liquidated for a long (forced selling into the trade)."""
     try:
-        q = "SELECT side, COALESCE(SUM(usd),0) u, COUNT(*) n FROM liquidations WHERE ts>=? AND ts<?"
+        q = "SELECT side, COALESCE(SUM(usd),0) u, COUNT(*) n FROM liquidations WHERE ts>=? AND ts<? AND symbol LIKE '%USDT'"
         p: list = [a, b]
         if sym:
             q += " AND symbol=?"

@@ -1,0 +1,24 @@
+R2: 1,909,215 USDT liquidations, 781 coins, $9.2B; 6,163 early grinds 17 Nov - 31 Dec
+  every early grind                            n  6163 (45 days) won 35.7% net -0.153% t day -2.97 / trade -3.64 w/o best 5 days -0.220%
+  L1 other side being liquidated               n   295 (44 days) won 28.5% net -0.371% t day -2.79 / trade -4.39 w/o best 5 days -0.481%
+      skipped                                  n  5664 (44 days) won 36.2% net -0.139% t day -2.70 / trade -3.17 w/o best 5 days -0.209%
+      longs                                    n   107 (39 days) won 32.7% net -0.235% t day -1.22 / trade -2.12 w/o best 5 days -0.356%
+      shorts                                   n   188 (39 days) won 26.1% net -0.448% t day -3.27 / trade -4.64 w/o best 5 days -0.589%
+  L2 own side just flushed                     n    20 (17 days) won 15.0% net -0.784% t day -4.99 / trade -2.57 w/o best 5 days -1.240%
+      skipped                                  n  5939 (44 days) won 35.9% net -0.149% t day -2.76 / trade -3.42 w/o best 5 days -0.217%
+      longs                                    n    14 (12 days) won 7.1% net -1.023% t day -8.79 / trade -5.02 w/o best 5 days -1.240%
+      shorts                                   n 6
+  L3 market cascade our way                    n   405 (20 days) won 29.6% net -0.339% t day -1.13 / trade -3.19 w/o best 5 days -0.489%
+      skipped                                  n  5438 (43 days) won 36.2% net -0.139% t day -2.61 / trade -3.01 w/o best 5 days -0.212%
+      longs                                    n   124 ( 7 days) won 27.4% net -0.406% t day +0.48 / trade -1.79 w/o best 5 days -0.626%
+      shorts                                   n   281 (15 days) won 30.6% net -0.310% t day -1.33 / trade -2.82 w/o best 5 days -0.483%
+  L4 book protects the stop side               n   665 (44 days) won 32.8% net -0.242% t day -2.17 / trade -3.01 w/o best 5 days -0.348%
+      skipped                                  n  5257 (45 days) won 36.0% net -0.147% t day -2.73 / trade -3.21 w/o best 5 days -0.216%
+      longs                                    n   488 (44 days) won 32.4% net -0.253% t day -2.20 / trade -2.52 w/o best 5 days -0.403%
+      shorts                                   n   177 (43 days) won 33.9% net -0.209% t day -0.67 / trade -1.87 w/o best 5 days -0.361%
+
+PASS BAR (development only; 45 days; Holm over 4)
+  L1 other side being liquidated: not passed: 42 days < 60; mean -0.371 < +0.1; corrected t -inf < 3.0; months positive 0% < 60%; loses without its best 5 days
+  L2 own side just flushed: not passed: n 20 < 150; 42 days < 60; mean -0.784 < +0.1; corrected t -inf < 3.0; months positive 0% < 60%; loses without its best 5 days
+  L3 market cascade our way: not passed: 41 days < 60; mean -0.339 < +0.1; corrected t -inf < 3.0; months positive 0% < 60%; loses without its best 5 days
+  L4 book protects the stop side: not passed: 43 days < 60; mean -0.242 < +0.1; corrected t -inf < 3.0; months positive 0% < 60%; loses without its best 5 days

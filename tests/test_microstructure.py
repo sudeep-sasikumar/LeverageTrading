@@ -14,6 +14,8 @@ def test_liquidation_message_is_parsed():
     msg["o"]["S"] = "BUY"
     assert parse_liquidation(msg)[2] == "short_liq"
     assert parse_liquidation({"e": "other"}) is None
+    msg["o"]["s"] = "BTCUSD_PERP"                       # coin-margined: q counts contracts, the USD value would be nonsense
+    assert parse_liquidation(msg) is None
 
 
 def test_book_metrics_depth_and_walls():
