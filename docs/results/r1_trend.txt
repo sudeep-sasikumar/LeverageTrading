@@ -1,0 +1,33 @@
+R1 part T: top 30 coins by 30-day median volume, entries every 5 days, 28-day trend, 5-day hold, stop 2 x ATR14. 654 coins incl. closed ones; funding known for 100.0% of positions; median stop 16.9%
+
+DEVELOPMENT 2020 - Jun 2025
+  T1: n 11344 (402 dates) won 48.0% net -0.05% = +0.004R  t day +0.31 / trade +0.18  months+ 48%  w/o best 5 dates -0.013R
+      not passed: mean +0.004 < +0.1; corrected t -0.18 < 3.0; months positive 48% < 60%; not positive without its best 5 dates
+      long  n  5806 (387 dates) won 45.9% net +0.23% = +0.019R  t day +0.90 / trade +0.55  months+ 41%  w/o best 5 dates -0.010R
+      short n  5538 (360 dates) won 50.3% net -0.36% = -0.013R  t day -0.82 / trade -0.38  months+ 38%  w/o best 5 dates -0.049R
+      2020  n  1504 ( 74 dates) won 46.5% net -0.23% = -0.004R  t day +0.22 / trade -0.08  months+ 58%  w/o best 5 dates -0.063R
+      2021  n  2190 ( 73 dates) won 51.5% net +0.81% = +0.056R  t day +1.32 / trade +1.32  months+ 67%  w/o best 5 dates -0.002R
+      2022  n  2190 ( 73 dates) won 49.2% net -0.26% = -0.010R  t day -0.24 / trade -0.24  months+ 25%  w/o best 5 dates -0.067R
+      2023  n  2190 ( 73 dates) won 48.2% net +0.42% = +0.024R  t day +0.49 / trade +0.49  months+ 58%  w/o best 5 dates -0.034R
+      2024  n  2190 ( 73 dates) won 43.9% net -1.21% = -0.058R  t day -1.31 / trade -1.31  months+ 25%  w/o best 5 dates -0.121R
+      2025  n  1080 ( 36 dates) won 49.0% net +0.24% = +0.018R  t day +0.28 / trade +0.28  months+ 67%  w/o best 5 dates -0.091R
+  T2: n  4729 (229 dates) won 45.9% net +0.27% = +0.023R  t day +1.10 / trade +0.56  months+ 46%  w/o best 5 dates -0.012R
+      not passed: mean +0.023 < +0.1; corrected t -0.18 < 3.0; months positive 46% < 60%; not positive without its best 5 dates
+      long  n  4729 (229 dates) won 45.9% net +0.27% = +0.023R  t day +1.10 / trade +0.56  months+ 46%  w/o best 5 dates -0.012R
+      2020  n   921 ( 54 dates) won 48.6% net +0.50% = +0.055R  t day +1.31 / trade +0.65  months+ 64%  w/o best 5 dates -0.045R
+      2021  n  1012 ( 42 dates) won 53.4% net +2.71% = +0.147R  t day +1.79 / trade +1.65  months+ 67%  w/o best 5 dates +0.015R
+      2022  n   507 ( 26 dates) won 34.7% net -3.02% = -0.175R  t day -1.58 / trade -1.54  months+ 22%  w/o best 5 dates -0.387R
+      2023  n  1017 ( 48 dates) won 48.7% net +1.28% = +0.065R  t day +0.77 / trade +0.74  months+ 45%  w/o best 5 dates -0.063R
+      2024  n   952 ( 41 dates) won 41.6% net -1.38% = -0.061R  t day -0.20 / trade -0.67  months+ 27%  w/o best 5 dates -0.189R
+      2025  n   320 ( 18 dates) won 36.6% net -1.14% = -0.035R  t day -0.21 / trade -0.21  months+ 60%  w/o best 5 dates -0.373R
+  always long the same coins: n 11344 (402 dates) won 46.3% net +0.03% = +0.005R  t day +0.54 / trade +0.19  months+ 42%  w/o best 5 dates -0.017R
+  starting 1 day(s) later: T1 n 11349 (402 dates) won 49.0% net +0.25% = +0.020R  t day +1.82 / trade +1.13  months+ 58%  w/o best 5 dates +0.005R
+                           T2 n  4474 (221 dates) won 47.0% net +0.70% = +0.051R  t day +2.05 / trade +1.37  months+ 54%  w/o best 5 dates +0.017R
+  starting 2 day(s) later: T1 n 11355 (402 dates) won 49.5% net +0.39% = +0.031R  t day +1.73 / trade +1.64  months+ 64%  w/o best 5 dates +0.011R
+                           T2 n  4635 (233 dates) won 47.5% net +1.10% = +0.075R  t day +2.02 / trade +1.83  months+ 55%  w/o best 5 dates +0.030R
+  starting 3 day(s) later: T1 n 11330 (401 dates) won 48.8% net +0.43% = +0.034R  t day +1.90 / trade +1.78  months+ 59%  w/o best 5 dates +0.016R
+                           T2 n  4706 (233 dates) won 48.3% net +0.87% = +0.056R  t day +1.40 / trade +1.45  months+ 47%  w/o best 5 dates +0.019R
+  starting 4 day(s) later: T1 n 11335 (401 dates) won 49.1% net +0.23% = +0.028R  t day +1.52 / trade +1.45  months+ 58%  w/o best 5 dates +0.011R
+                           T2 n  4737 (234 dates) won 47.8% net +0.86% = +0.063R  t day +1.60 / trade +1.52  months+ 52%  w/o best 5 dates +0.022R
+
+No rule passed development; the confirmation period stays locked.
