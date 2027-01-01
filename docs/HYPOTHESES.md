@@ -169,3 +169,28 @@ do on each group?
 Not a study. Implemented behind config: a grind signal is sent only when the selecting rule's expected net
 after costs (its record in `lts/models/steady_history.json`, from P0/P1) is positive; a track may go live only
 after it passes the bar above and then has at least 30 closed live paper trades sent under that exact rule.
+
+---
+
+# Redesign round (registered from 1 Jan 2027)
+
+**Correction.** DESIGN.md sections 13 and 14 say order-book depth and long open-interest history are not available
+for free. That was wrong: Binance's public archive (data.binance.vision) has order-book depth every 30 seconds
+(`bookDepth`) and 5-minute open interest, long/short ratios and taker ratio (`metrics`) for past dates. Real
+liquidation prints are not in it; those exist only in this project's own recording (since 16-17 Nov 2026).
+
+**Periods.** Development = up to 16 Nov 2026 (already used by every earlier study). Forward = 17 Nov - 31 Dec 2026:
+no study has looked at it. It is used once per frozen rule, never to choose between ideas.
+
+## P2. Forward test of the frozen rules on 17 Nov - 31 Dec 2026 (registered 1 Jan 2027, before fetching the data)
+
+- **Rules, frozen since 25 Nov 2026:** the steady rule as `hour_close_first` (`grindsignal.steady`, first early-grind
+  detection per coin and side per 12h), and for comparison every early grind without a filter.
+- **Plan:** the trader's 5x +2% / -1%, 24h, market entry at the next 5-minute open, stop first, costs from config.
+- **Data:** hourly/daily candles and funding refreshed into a copy of the local database; coins listed since are
+  included, delisted coins keep the candles they had. `grindlab.build` with the window ending 1 Jan 2027 00:00 UTC.
+- **Expectation from the year:** steady 38.0% won, -0.084%; all grinds 33.0% won, about -0.23%; break-even 40.8%.
+- **Reading:** the steady rule is called "holding up" only if its net is above all grinds' net in this window, and
+  "working" only if its net is above zero with day-clustered t >= 2. About 60 trades are expected, so a result
+  between those is "undecided", whatever its sign.
+- Script: `research/p2_forward.py` -> `docs/results/p2_forward.txt`.
