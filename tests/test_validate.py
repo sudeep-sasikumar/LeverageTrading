@@ -72,3 +72,8 @@ def test_a_few_crash_days_cannot_carry_a_rule():
     even = np.tile([1.0, -0.8], 300)
     b2 = V.both_t(even, np.repeat(np.arange(300), 2) * DAY + np.tile([0, 1], 300))
     assert b2["mean_wo_best"] == pytest.approx(0.1)
+
+
+def test_holm_handles_very_strong_results():
+    adj = V.holm([12.0, 0.5])
+    assert 11.8 < adj[0] <= 12.0 and np.isfinite(adj[1])

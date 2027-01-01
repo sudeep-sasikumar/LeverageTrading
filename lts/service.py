@@ -251,6 +251,10 @@ class Service:
                                               label_signal_plans, record_signal_paths)
                     label_signal_plans(self.cfg, self.db)
                     label_grinds(self.cfg, self.db)
+                    try:
+                        await asyncio.to_thread(self.score_forward_test)
+                    except Exception:
+                        log.exception("forward test scoring failed")
                     label_after_exit(self.cfg, self.db)
                     record_signal_paths(self.cfg, self.db)
                     try:
@@ -282,6 +286,15 @@ class Service:
                     await self.daily_report()
             except Exception:
                 log.exception("slow loop failed")
+
+    def score_forward_test(self) -> dict:
+        """The standing forward test (lts/arena.py), on its own connection in a worker thread."""
+        from . import arena
+        own = DB(self.cfg.path(self.cfg.storage.db_path))
+        try:
+            return arena.evaluate(self.cfg, own)
+        finally:
+            own.close()
 
     async def book_loop(self) -> None:
         """Order-book depth snapshots, 40s after every N-minute boundary."""
@@ -392,6 +405,7 @@ class Service:
         With steady_eval = "hour_close_first" the steady rule is checked only at clock-hour closes and only at the
         first early-grind detection per coin and side in first_window_h hours, as in the year test."""
         from . import grindsignal as GS
+        from . import liqstate
         from .grindlab import _insert_live
         db = db or self.db
         g = self.cfg.grindsignal
@@ -408,6 +422,10 @@ class Service:
                 log.exception("grind model scoring failed")
         hour_first = g.selector == "steady" and g.steady_eval == "hour_close_first"
         first = GS.mark_first(db, rows, end, g) if hour_first else None
+        try:
+            liqstate.annotate(db, rows, end)              # recorded for every grind, and a veto for sending
+        except Exception:
+            log.exception("liquidation state failed")
         keep = []
         p_min = getattr(self, "gs_pmin", None)
         for r in rows:
@@ -416,7 +434,7 @@ class Service:
             last = db.query("SELECT selected FROM grind_live WHERE symbol=? AND side=? AND ts>? "
                             "ORDER BY ts DESC LIMIT 1", (r["symbol"], r["side"], end - 55 * 60_000))
             crossed = r["selected"] and last and not last[0]["selected"]
-            if not last or crossed:
+            if not last or crossed or r["first"]:         # every first detection is kept: the forward test needs all
                 keep.append(r)
         _insert_live(db, keep)
         for r in keep:
@@ -471,7 +489,7 @@ class Service:
                           "atr_pct": r.get("atr_1h"), "kind": "grindsig", "p_model": r.get("p"), "band": r.get("band"),
                           "p_min": p_min if g.selector != "steady" else -1.0, "selector": g.selector,
                           "steady": {k: r.get(k) for k in ("r_24h", "r2_24h", "hours_with24", "r2_6h", "hours_with6", "big6")},
-                          "levels": r.get("levels"),
+                          "levels": r.get("levels"), "calm": r.get("calm"),
                           "on_weex": bool(m.get("on_weex")), "src": "binance", "price_precision": m.get("price_precision"),
                           "features": feats})
         for p in picks:

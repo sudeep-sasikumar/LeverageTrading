@@ -145,6 +145,9 @@ button.link:hover{border-color:var(--accent)}
     Lead = minutes before the stop that the clue appeared (none = it did not appear before the stop).</p>
     <div class="panel scroll" id="anatMed"></div>
     <div class="panel scroll" id="anatRev" style="margin-top:12px"></div>
+    <h2>Forward test (the server scores frozen rules on new grinds; only a pass reopens signals)</h2>
+    <p class="muted" id="arenaNote"></p>
+    <div class="panel scroll" id="arena"></div>
     <h2>Early exits, live (shadow only — they never close a signal)</h2>
     <p class="muted">Each grind's 5x plan replayed with one early-exit rule, 24h after it was detected (last 14 days). On the past
     year every rule cut full stops but none improved the average per trade. This table shows whether live trades agree.</p>
@@ -337,6 +340,13 @@ function render(d) {
   table($("anatMed"), [["Factor (median)"],["Reversals","num"],["Reached target","num"],["Stopped without a run","num"]],
     an.medians.map(m => [esc(m.factor), fmtF(m.key, m.reversal), fmtF(m.key, m.target), fmtF(m.key, m.stop)]),
     "Filled in as grinds exit (needs the trade to reach its target or stop).");
+  const ar = d.arena, arRow = (name, r, why) => [esc(name), r.n || 0, r.n ? pct(r.win, 1) : "–", r.n ? signed(r.net * 100, 2, "%") : "–",
+    r.n ? `${num(r.t_day, 1)} / ${num(r.t_trade, 1)}` : "–", why];
+  $("arenaNote").textContent = ar ? `Since ${dt(ar.start)}, plan ${ar.plan}. To pass a rule needs 150+ trades over 60+ days, at least +0.10% per trade after fees, and a result that does not rest on a few days.`
+    : "Starts with the first new grinds; results appear 24 hours after each one.";
+  table($("arena"), [["Rule"],["Grinds","num"],["Won","num"],["Net / trade","num"],["t (day / trade)","num"],["Status"]],
+    ar ? [arRow("every first detection (benchmark)", ar.benchmark || {}, "–"), ...Object.values(ar.rules || {}).map(r =>
+      arRow(r.desc, r, r.passed ? '<span class="pos">PASSED</span>' : "still missing: " + esc((r.missing || []).join("; "))))] : [], "No results yet.");
   const exCell = s => !s || !s.n ? "–" : `${s.won}/${s.n} won · ${Math.round(100 * s.full / s.n)}% full stops · ${signed(s.net * 100, 2, "%")}`;
   table($("exitsLive"), [["Exit rule"],["All grinds (5x)"],["Steady all-day grinds (5x)"]],
     (d.exits_live || []).map(r => [esc(r.desc), exCell(r.all), exCell(r.steady)]), "Filled in 24h after each grind.");

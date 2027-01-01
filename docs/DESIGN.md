@@ -1046,3 +1046,41 @@ pre-registered in [HYPOTHESES.md](HYPOTHESES.md) before it was run; every number
 
 **Consequence:** with `require_positive_ev` on, no grind signal is sent on this record. Every grind keeps being
 recorded and labelled, so the gate can open by itself if a future record turns positive.
+
+## 29. Redesign on the new data (1 Jan 2027)
+
+Asked for: a much better system using the recorded liquidations and the new data. Three independent reviews (published
+evidence, system design, a sceptic), then tests registered before the data was downloaded or joined
+([HYPOTHESES.md](HYPOTHESES.md) P2, R1, R2, F1). New data: a year of 5-minute open interest and trader positioning (41,811 files)
+and 30-second order-book depth (5,054 files) from Binance's public archive - sections 13 and 14 wrongly said these had no
+free history - plus the server's own 1.99M liquidations and 2.07M book snapshots since 17 Nov 2026.
+
+**What the tests said (5x +2% / -1% needs 40.8% wins)**
+
+| Test | Result |
+|---|---|
+| The steady rule on six unseen weeks (P2) | 66 trades, 33.3% won, -0.227%; unfiltered grinds 35.7%, -0.153%. The year's 38% did not hold up |
+| Is the stop too tight? | No: early grinds make -0.008% before fees at +2/-1 and about zero up to +10/-5 |
+| H1 estimated liquidation map, H2 new money arriving, H3 open interest, H4 book refilling, H5 market deleveraging, H6 top traders vs crowd (one year, closed coins included) | 31.0% to 34.1% won; 0 of 6 pass |
+| Joining right after the other side was liquidated (L1) / in a market cascade (L3) | 28.5% / 29.6% won against 36.2% otherwise; the opposite trade loses too |
+| Live book protecting the stop side (L4) | 32.8% |
+| Is the heat map right? | Price reaches the heavier side first 53-54% of the time, and a plain volume map without any liquidation data scores the same |
+| Multi-day trend, 30 biggest coins, 2020 - Jun 2025 (my proposal) | long/short +0.004R; long only in rising markets +0.02R to +0.08R depending on the start day, below the +0.10R bar |
+
+Live, 17 Nov - 1 Jan: 462 grind signals closed, 37.2% won, about -0.5% of margin each.
+
+**What changed in the system**
+
+- **No losing calls.** The expected-net gate (section 28) was never deployed because the November branch was not merged; this
+  branch includes it. On this evidence it sends nothing.
+- **The gate can reopen by itself** (`lts/arena.py`, F1). The server scores frozen rules every hour on first detections from
+  2 Jan 2027 on and shows them on the Grinders tab. Only the full pass bar opens it; before, the gate read a fixed file
+  that nothing could ever update.
+- **No calls in liquidation whipsaws** (`lts/liqstate.py`, `grindsignal.skip_after_liquidations`): a burst in the coin or the
+  whole market blocks a call and is recorded on every grind. It can only remove calls.
+- **Stricter proof** (`validate.both_t`): a rule must hold whether days or trades are weighted equally, and without its best
+  five days. November's wide-stop results came from a few crash days.
+- **Liquidation recorder fixed:** coin-margined contracts shared the feed and count in contracts, so their USD values were
+  nonsense; the dashboard total and market-wide figures in trade anatomy were polluted. Old rows are kept and ignored.
+- Every first detection is now stored; some were dropped when the coin had been recorded less than 55 minutes earlier.
+- "Download study data" on the System tab.

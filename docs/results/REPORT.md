@@ -186,6 +186,11 @@ resolution (same-minute correlation 0.98–1.00, best lag 0 for 20 of 20 coins).
 
 ## Verdict
 
+> **Correction, 1 Jan 2027.** The sentence below that calls the tight stop "the binding problem" is withdrawn. The same
+> grinds were re-run with stops and targets up to five times as wide ([r1_width.txt](r1_width.txt)): before fees they make
+> about zero at every width, so the entry has no edge and the stop is not the cause. All figures in this report also used only
+> coins that are still listed; 136 closed coins were missing. See DESIGN.md section 29.
+
 Nothing passed. Under the live behaviour the steady rule was just another unfiltered grind (34% won, −0.20% per
 trade). Checked the way the year test checked it, it is better (38–39%) but still below the 40.8% that 5x +2% / −1%
 needs after fees. Breakouts, limit entries, maker TPs and a hindsight look at the big movers do not change that: the

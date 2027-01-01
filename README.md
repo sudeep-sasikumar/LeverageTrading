@@ -12,10 +12,11 @@ Design and research notes: [docs/DESIGN.md](docs/DESIGN.md) (read §25–28 firs
 
 ## What to expect
 
-- **Everything is PAPER.** No rule tested so far has shown an edge after fees: on the past year the all-day
-  steady rule (the one that sends) won 38% at 5x +2% / −1% against about 41% needed, a small loss per trade
-  (DESIGN.md §25, reproduced in §28). Real-money grades need the rule to pass the pre-registered bar AND 30
-  closed live paper trades under that exact rule (`lts/gate.py`).
+- **Everything is PAPER, and no rule tested so far makes money after fees** (DESIGN.md §25-29). The steady rule won 38% in
+  the past year but 33% on six unseen weeks, against about 41% needed. Liquidations, open interest, order books and an
+  estimated liquidation heat map did not change that.
+- **The server keeps testing by itself** (`lts/arena.py`, Grinders tab -> Forward test): frozen rules are scored on every new
+  grind, and only a rule that reaches the full bar on new data can reopen signals.
 - **Signals are only sent when the rule's tested net after costs is positive** (`grindsignal.require_positive_ev`,
   on by default since 25 Nov 2026). With the current record that means **no grind signals are sent**; every
   grind keeps being recorded and the dashboard shows the expected net and its 90% interval. Set
@@ -23,6 +24,8 @@ Design and research notes: [docs/DESIGN.md](docs/DESIGN.md) (read §25–28 firs
 - **Portfolio limits apply to grind signals again** (since 25 Nov 2026): stop for the day at −2R, after two
   losses in a row, and at most 2 open-or-today calls in one direction while the market moves that way.
   Switches: `grindsignal.daily_stop`, `streak_stop`, `max_same_direction` (0 = off).
+- **No call right after a burst of liquidations** in the coin or the whole market (`grindsignal.skip_after_liquidations`): those
+  entries were whipsawed in both directions.
 - The steady rule is checked **as the year test did** (`grindsignal.steady_eval: hour_close_first`): at
   clock-hour closes, at the first early-grind detection per coin and side in 12h, with no second call inside
   that window. `rolling_5m` is the old every-5-minutes behaviour.

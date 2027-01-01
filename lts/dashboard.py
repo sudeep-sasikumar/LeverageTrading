@@ -175,13 +175,18 @@ def anatomy_summary(rows: list[dict]) -> dict:
     return {"n": {g: len(v) for g, v in groups.items()}, "medians": med, "reversals": rev[:300]}
 
 
-def signal_policy(q) -> dict:
+def signal_policy(q, kv: dict | None = None) -> dict:
     """Part C: the configured rule's expected net after costs (90% interval), whether it is sending, and the
     go-live gate's status (docs/DESIGN.md section 28)."""
     from .gate import expected_net, passed_bar, rule_version
     from .grindsignal import rule_key
     gs = Config().grindsignal
-    ex = expected_net(gs)
+
+    class Kv:                                            # the forward test's result, as stored by the service
+        @staticmethod
+        def get(key):
+            return (kv or {}).get(key)
+    ex = expected_net(gs, None, Kv)
     try:
         n = q("SELECT COUNT(*) AS n FROM signals WHERE kind='grindsig' AND model_version=? AND grade='P' "
               "AND status IN ('tp','sl','time')", (rule_version(gs),))[0]["n"]
@@ -189,7 +194,7 @@ def signal_policy(q) -> dict:
         n = 0
     return {"rule": rule_key(gs), "expected": ex, "require_positive_ev": gs.require_positive_ev,
             "sending": (not gs.require_positive_ev) or bool(ex and ex["net"] > 0), "live": gs.live,
-            "passed_bar": passed_bar(gs), "paper_trades": int(n), "min_paper_trades": gs.min_live_paper_trades}
+            "passed_bar": passed_bar(gs, None, Kv), "paper_trades": int(n), "min_paper_trades": gs.min_live_paper_trades}
 
 
 def snapshot(db_path: Path) -> dict:
@@ -212,7 +217,8 @@ def snapshot(db_path: Path) -> dict:
         hb_ts = (out["heartbeat"] or {}).get("ts", 0)
         out["error"] = err if err and err.get("ts", 0) > hb_ts else None     # cleared by the next good scan
         out["last_train_day"] = kv.get("last_train_day")
-        out["signal_policy"] = signal_policy(q)
+        out["signal_policy"] = signal_policy(q, kv)
+        out["arena"] = kv.get("arena")
 
         last_bar = q("SELECT MAX(ts) AS t FROM klines WHERE symbol='BTCUSDT'")[0]["t"]
         out["data"] = {

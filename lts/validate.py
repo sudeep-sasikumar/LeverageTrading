@@ -34,9 +34,9 @@ def _norm_sf(t: float) -> float:
 
 def _norm_isf(p: float) -> float:
     """Inverse survival function of the standard normal."""
-    p = min(max(p, 1e-300), 1 - 1e-16)
+    p = float(min(max(p, 1e-300), 1 - 1e-16))
     from statistics import NormalDist
-    return NormalDist().inv_cdf(1 - p)
+    return -NormalDist().inv_cdf(p)                 # not inv_cdf(1 - p): 1 - p rounds to 1 for a very strong result
 
 
 def stats(r: np.ndarray, ts: np.ndarray) -> dict:

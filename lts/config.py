@@ -146,6 +146,9 @@ class GrindSignal:
     streak_stop: bool = True             # ... or after risk.max_consecutive_losses losses in a row today
     max_same_direction: int = 2          # at most this many open-or-today grind signals in one direction while the
                                          # market (median coin, 6h) moves that way; 0 = no limit
+    # No signal right after a burst of liquidations in the coin or the whole market (DESIGN.md section 29): on 17 Nov -
+    # 31 Dec 2026 such entries lost more in BOTH directions. It only ever removes calls.
+    skip_after_liquidations: bool = True
     # Part C signal policy: send only when the selecting rule's expected net after costs is positive (its tested
     # record, lts/models/steady_history.json or the model's band table). False = send every rule pick (paper).
     require_positive_ev: bool = True

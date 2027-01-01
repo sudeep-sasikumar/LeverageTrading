@@ -281,3 +281,17 @@ liquidation USD per 1% of price travelled in the direction with the larger estim
 direction, and how often price goes to the heavier side first. If neither differs, the heat map has no value here.
 
 B4 (sweeps with maker entries) stays locked until 60 days of data exist (about 16 Jan 2027), as registered.
+
+## F1. Standing forward test on the live server (registered 1 Jan 2027, before any 2027 result exists)
+
+The gate for sending read a fixed file, so no future result could ever reopen it. From now on the server scores frozen
+rules by itself on data that did not exist when they were written, and only this can open the gate.
+
+- **Moments:** every first hour-close early-grind detection per coin and side per 12h (`grind_first`) from
+  2 Jan 2027 00:00 UTC on, with the recorded 24h outcome of the trader's 5x +2% / -1% plan. One record per moment.
+- **Rules (frozen):** `steady` (section 25's rule) · `calm` (no liquidation burst: neither R2's L1 or L2 for the coin nor L3's
+  market burst in either direction) · `steady_calm` (both; this is the rule that would send). Benchmark: every moment.
+- **Opens the gate** only if the sending rule reaches the full pass bar on these moments: >= 150 trades, >= 60 days,
+  >= +0.10R, both t's >= 3 after Holm over 3, >= 60% of months positive, positive without its best 5 days.
+- The `calm` veto comes from R2, where entries right after bursts lost more in both directions; it can only remove trades.
+- Code: `lts/arena.py`, `lts/liqstate.py`; shown on the dashboard.

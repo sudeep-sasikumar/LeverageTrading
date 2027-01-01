@@ -137,7 +137,7 @@ class SignalEngine:
             cand["rule_score"] = cand["score"] = float(p_model) if p_model is not None else (
                 1.0 if g.selector == "steady" else 0.0)
             cand["p"] = p_model
-            cand["expected"] = expected_net(g, cand)
+            cand["expected"] = expected_net(g, cand, self.db)
             cand["ev_r"] = cand["expected"]["net"] / pp["stop"] if cand["expected"] else None
             return
         if cand.get("kind") == "daily":
@@ -230,6 +230,9 @@ class SignalEngine:
                 reason = "logged_only"                    # grind signals come from the grind scanner
             elif c.get("kind") == "grindsig" and cfg.grindsignal.skip_if_level_blocks and (c.get("levels") or {}).get("block"):
                 reason = "level_in_way"                   # a daily/weekly/monthly level before the target
+            elif c.get("kind") == "grindsig" and cfg.grindsignal.skip_after_liquidations and c.get("calm") is not True:
+                # None = too little recorded yet to tell: also no call, as in the forward test
+                reason = "after_liquidations" if c.get("calm") is False else "no_liquidation_data"
             elif c.get("kind") == "grindsig" and cfg.grindsignal.require_positive_ev and \
                     not ((c.get("expected") or {}).get("net") or 0) > 0:
                 reason = "expected_net_not_positive"      # the rule's tested net after costs is not above zero

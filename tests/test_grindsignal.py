@@ -28,7 +28,7 @@ def band(cfg):
 def cand(cfg, symbol, p, side=1):
     return {"symbol": symbol, "side": side, "ts": NOW, "ref_price": 10.0, "atr_pct": 0.02, "kind": "grindsig",
             "p_model": p, "p_min": 0.18, "band": band(cfg), "on_weex": True, "src": "binance", "price_precision": 4,
-            "weex_qv24": 5e6,
+            "weex_qv24": 5e6, "calm": True,
             "book": {"bid": 9.999, "ask": 10.0, "mid": 9.9995, "spread_bps": 1.0, "imb": 0.0, "depth_usd": 1e5},
             "features": {"r_6h": 0.05, "r_24h": 0.08, "sh_r2_6h": 0.9, "weex_dev_bps": 0.5}}
 
@@ -325,7 +325,7 @@ def test_steady_signal_message_uses_the_rules_year_record(tmp_path, monkeypatch)
     assert "history (steady all-day grinds, past year): won 38%" in msg
     assert "Expected net per trade (5x +2.00% / -1.00%): <b>-0.08%</b> (90% interval -0.24% to +0.08%)" in msg
     sig = dict(db.query("SELECT grade, model_version FROM signals")[0])
-    assert sig == {"grade": "P", "model_version": "grind-steady-hour_close_first"}
+    assert sig == {"grade": "P", "model_version": "grind-steady-hour_close_first-calm"}
 
 
 def test_expected_net_gate_and_go_live_gate(tmp_path, monkeypatch):
