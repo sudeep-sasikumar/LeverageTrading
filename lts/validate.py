@@ -60,6 +60,24 @@ def stats(r: np.ndarray, ts: np.ndarray) -> dict:
             "per_day": float(n / max(span, 1.0))}
 
 
+def both_t(r: np.ndarray, ts: np.ndarray, drop_best_days: int = 5) -> dict:
+    """The two ways to cluster by day, which can disagree when a few crash days hold many trades:
+    t_day weighs every day equally (as stats()); t_trade weighs every trade equally with day-clustered errors.
+    mean_wo_best = the mean per trade without the `drop_best_days` days that added the most in total."""
+    r, ts = np.asarray(r, float), np.asarray(ts, np.int64)
+    ok = np.isfinite(r)
+    r, d = r[ok], ts[ok] // DAY
+    if len(r) < 3:
+        return {"t_trade": 0.0, "mean_wo_best": float("nan")}
+    dev = pd.Series(r - r.mean()).groupby(d).sum()
+    g = len(dev)
+    se = math.sqrt(g / max(g - 1, 1) * float((dev ** 2).sum())) / len(r)
+    best = pd.Series(r).groupby(d).sum().nlargest(drop_best_days).index
+    rest = r[~np.isin(d, best)]
+    return {"t_trade": float(r.mean() / se) if se > 0 else 0.0,
+            "mean_wo_best": float(rest.mean()) if len(rest) else float("nan")}
+
+
 def holm(ts_: list[float]) -> list[float]:
     """Holm-corrected equivalent t for a family of one-sided t-statistics (same order as given)."""
     m = len(ts_)

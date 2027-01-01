@@ -60,3 +60,15 @@ def test_alt_regime_uses_only_past_days():
     down = up.copy()
     down.iloc[100:] = down.iloc[100:].to_numpy() * np.exp(-np.linspace(0, 2, 20))[:, None]
     assert (V.alt_regime(down).iloc[-3:] == -1).all()
+
+
+def test_a_few_crash_days_cannot_carry_a_rule():
+    """60 quiet days that lose a little and 2 crash days with 40 winners each: the mean per trade looks good, but
+    the day-weighted t is negative and without the best days the rule loses."""
+    ts = np.r_[np.repeat(np.arange(60), 2), np.repeat([70, 71], 40)] * DAY
+    r = np.r_[np.tile([-0.3, 0.1], 60), np.full(80, 1.0)]
+    st, b = V.stats(r, ts), V.both_t(r, ts)
+    assert st["mean"] > 0.3 and st["t_day"] < 1 and b["mean_wo_best"] < 0
+    even = np.tile([1.0, -0.8], 300)
+    b2 = V.both_t(even, np.repeat(np.arange(300), 2) * DAY + np.tile([0, 1], 300))
+    assert b2["mean_wo_best"] == pytest.approx(0.1)

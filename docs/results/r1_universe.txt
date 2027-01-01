@@ -1,0 +1,3 @@
+closed coin perps missing from every earlier study: 136; traded at some point in the year: 86; with daily history: 135
+early-grind moments: 63,528 + 2,570 on closed coins = 66,098; all-day base: 4,231 (164 on closed coins), 10.8 a day
+archive files needed: depth 5,054 coin-days, open interest 27,469 coin-days (+ 40 coins for the market rule)
