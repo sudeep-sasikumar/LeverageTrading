@@ -54,11 +54,11 @@ def make_lab_db(tmp_path):
 def test_build_and_live_scan_share_factors(tmp_path, monkeypatch):
     db = make_lab_db(tmp_path)
     monkeypatch.setattr(G, "MIN_QV24", 0)
+    monkeypatch.setattr(G.time, "time", lambda: NOW / 1000 + 60)      # the data ends at NOW: never use today's clock
     df, ep = G.build(db, days=40)
     assert len(df) > 20 and {"success", "x_trail", "btc_r168", "room_ahead", "tag_AI", "ann_upbit_list_7d"} <= set(df.columns)
     assert df.ts.max() <= NOW and (df.side.abs() == 1).all()
     # the live scan on the last bar must see the steady grind and compute the same factors as the study would
-    monkeypatch.setattr(G.time, "time", lambda: NOW / 1000 + 60)
     rows = G.live_scan(db, now_ms=NOW + 60_000)
     hit = [r for r in rows if r["symbol"] == "AAAUSDT" and r["side"] == 1]
     assert hit, rows
