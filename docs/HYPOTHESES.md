@@ -194,3 +194,61 @@ no study has looked at it. It is used once per frozen rule, never to choose betw
   "working" only if its net is above zero with day-clustered t >= 2. About 60 trades are expected, so a result
   between those is "undecided", whatever its sign.
 - Script: `research/p2_forward.py` -> `docs/results/p2_forward.txt`.
+
+## R1. Redesign study on the new data (registered 1 Jan 2027, before the archive files were downloaded)
+
+Three independent reviews (published evidence, system design, sceptic) fed this list. Agreed starting point: an early
+grind has no drift (gross about 0 at every stop width), so a filter must add real information, and only a few
+filters can be tested honestly.
+
+**Corrections to earlier studies, applied from here on**
+- *Survivorship:* 0 of the 519 coins studied had been delisted. Coins Binance has since closed are added back
+  wherever it still serves their candles, for the time they traded (positive volume).
+- *Statistics:* `validate.stats` paired a trade-weighted mean with a day-weighted t. A rule must now reach the bar on
+  **both** t's (day-weighted, and trade-weighted clustered by day) and stay positive without its best 5 days.
+- *REPORT.md's "the tight stop is the binding problem"* is withdrawn: see the sceptic's table, re-run in R1.
+
+### Part H - which grinds, or when (the trader's own plan: 5x +2% / -1%, market entry, 24h)
+
+**Base:** first hour-close early-grind detection per coin and side per 12h with side x 24h move >= 8%, 24h R^2 >= 0.8,
+>= 15 of 24 hours its way (section 25's all-day condition, without the 6h one: about 10 a day).
+s = side; "ahead" = the target's side of the book. Every archive row is used only if stamped at least **10 minutes**
+before the entry (depth: 60 seconds), because `metrics` stamps are reported to have shifted by 5 minutes in 2026.
+
+| Id | Rule (take the grind only if) | Idea |
+|---|---|---|
+| H1 | Fuel / median ahead-side `notional` at 2% over the last 10 min >= 0.5 | estimated liquidations our way, large against resting orders |
+| H2 | instead of the hour close: first 5-minute mark in the next 60 min with 15-min open interest >= +1%, 15-min return our way and taker ratio our way | enter when new money arrives (timing) |
+| H3 | ln(OI now / OI 6h ago) >= 0 | new positions, not covering |
+| H4 | ln(depth 1% behind, now / 6h ago) - ln(depth 1% ahead, now / 6h ago) >= 0.3, 30-min medians | the book refills behind the move |
+| H5 | the median 24h ln-OI change of the 40 most traded coins is not below its own trailing 30-day 20th percentile | stand aside when the market deleverages |
+| H6 | s x 24h change of [ln top-trader position ratio - ln global account ratio] >= 0.10 | large accounts with us, crowd against |
+
+*Fuel (estimated liquidation map).* For each 5-minute bar j of the last 7 days and leverage L = 10/20/25/50 with
+weights 0.4/0.3/0.2/0.1: mass = w_L x max(OI_j - OI_(j-1), 0) x product over k>j of min(1, OI_k/OI_(k-1)). Price P_j = the
+bar's typical price. Shorts liquidate at P_j(1 + 1/L - 0.01), longs at P_j(1 - 1/L + 0.01). A cluster is removed once
+a later high (shorts) / low (longs) reached it. Fuel = sum of mass x liquidation price for opposite-side clusters
+between entry and +2% our way. The leverage weights are assumptions, as in every public heat map.
+*Placebo P1:* the same map with traded volume in place of open-interest increases. H1 is only credited if it also
+beats P1. OI steps above 20% in 5 minutes are treated as bad data.
+
+Family for Holm: 6 (H1-H6). Data: 22 Oct 2025 - 16 Nov 2026 for development. Pass bar as in the first section, plus the
+two corrections above. Under 150 trades = "untestable", not re-tuned. A pass is then checked once on 17 Nov - 31 Dec.
+
+### Part T - a different system: multi-day trend (my proposal, not the trader's plan)
+
+The only direction with independent support (28-day trend, multi-day hold, liquid coins, market-regime gate), tested on
+years this project never used. Nothing of it is sent unless it passes **and** the trader accepts its different shape
+(days, not hours; 1-2x, not 5x).
+
+- **Universe on each date:** the 30 coins with the highest median daily quote volume over the previous 30 days among all
+  USDT coin perps then trading (delisted ones included), listed >= 60 days.
+- **Entries:** every 5th day from 1 Jan 2020 (00:00 UTC open), so trades never overlap and each date is one cluster.
+- **T1:** long if the 28-day return is positive, short if negative. **T2:** long only, if the coin's and BTC's 28-day
+  returns are both positive; otherwise no trade.
+- **Exit:** stop at 2 x ATR(14 days) from entry, checked on daily lows/highs (a gap fills at the open), else the open 5 days
+  later. No target. Costs from config both ways plus every funding payment held. R = the stop distance.
+- Family of 2. Development 2020 - 30 Jun 2025; confirmation 1 Jul 2025 - 31 Dec 2026 (locked). Same pass bar.
+- Also reported, not as variants: the other four starting days, by year, long/short, and the always-long basket.
+
+Scripts: `research/r1_*.py` -> `docs/results/r1_*.txt`.
