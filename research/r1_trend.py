@@ -81,9 +81,9 @@ def trades(P: dict, offset: int = 0) -> pd.DataFrame:
     rows = []
     first = int(np.searchsorted(idx, T0)) + offset
     for i in range(first, len(idx), STEP):
-        if idx[i] + HOLD * DAY > T1:
+        if idx[i] + HOLD * DAY > T1 or i + HOLD >= len(idx):
             break
-        ok = np.isfinite(O[i]) & np.isfinite(liq[i]) & (age[i] >= 60) & np.isfinite(r28[i]) & np.isfinite(atr[i])
+        ok = np.isfinite(O[i]) & np.isfinite(liq[i]) & (age[i] >= 60) & np.isfinite(r28[i]) & (atr[i] > 0)
         cand = np.flatnonzero(ok)
         for j in cand[np.argsort(-liq[i][cand])][:TOP]:
             e, stop = O[i, j], ATR_X * atr[i, j]
