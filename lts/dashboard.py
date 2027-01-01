@@ -416,7 +416,32 @@ def build_app(cfg: Config, password: str, need_login: bool, cookie_secure: bool)
         return web.json_response({"ok": ok}, status=200 if ok else 404)
 
     app = web.Application(middlewares=[auth])
+    exporting = asyncio.Lock()
+
+    async def export(request: web.Request):
+        """One zip of the recordings that exist only here (lts/export.py); behind the login like all of /api."""
+        from .export import stream_zip
+        try:
+            days = min(max(int(request.query.get("days", 90)), 1), 400)
+        except ValueError:
+            return web.json_response({"error": "days must be a number"}, status=400)
+        if exporting.locked():
+            return web.json_response({"error": "a download is already running"}, status=429)
+        async with exporting:
+            chunks = stream_zip(db_path, days)
+            resp = web.StreamResponse(headers={"Content-Type": "application/zip", "Cache-Control": "no-store",
+                                               "Content-Disposition": 'attachment; filename="lts-study-data.zip"'})
+            try:
+                await resp.prepare(request)
+                while (chunk := await asyncio.to_thread(next, chunks, None)) is not None:
+                    await resp.write(chunk)
+                await resp.write_eof()
+            finally:                                    # also when the browser goes away half-way
+                await asyncio.shield(asyncio.to_thread(chunks.close))
+        return resp
+
     app.add_routes([web.get("/", index), web.post("/login", login), web.get("/api/data", data),
+                    web.get("/api/export", export),
                     web.get("/healthz", healthz), web.post("/api/my_trades", trade_add),
                     web.post(r"/api/my_trades/{id:\d+}", trade_update), web.delete(r"/api/my_trades/{id:\d+}", trade_delete)])
     return app
